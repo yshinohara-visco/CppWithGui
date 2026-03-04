@@ -10,37 +10,29 @@
 
 #include "app.h"
 #include <imgui.h>
-#include <string>
 
 // ── 状態 ──────────────────────────────────────────────────────────────────────
 
-static std::string g_output;
-
-// ── ロジック ──────────────────────────────────────────────────────────────────
-
-static void run() {
-    g_output += "Hello, World!\n";
-}
+static int g_value = 50;
 
 // ── UI ────────────────────────────────────────────────────────────────────────
 
 bool drawApp() {
-    // 出力表示
-    ImGui::TextUnformatted(g_output.c_str());
+    ImGui::Text("Value: %d", g_value);
 
     ImGui::Spacing();
 
-    // Re-run ボタン
-    if (ImGui::Button("Re-run")) {
-        run();
-    }
+    ImGui::SliderInt("##slider", &g_value, 0, 100);
 
+    ImGui::Spacing();
+
+    if (ImGui::Button(" - ") && g_value > 0)   g_value--;
     ImGui::SameLine();
+    if (ImGui::Button(" + ") && g_value < 100) g_value++;
 
-    // 終了ボタン（true を返すと main.cpp がウィンドウを閉じる）
-    if (ImGui::Button("Quit")) {
-        return true;
-    }
+    ImGui::Spacing();
+
+    if (ImGui::Button("Quit")) return true;
 
     return false;
 }
